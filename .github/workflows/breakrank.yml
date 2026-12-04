@@ -1,0 +1,27 @@
+name: BreakRank
+
+on:
+  pull_request:
+    paths:
+      - "**/requirements*.txt"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: breakrank-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  breakrank:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: breakrank-dev/BreakRank/bot@bot/github-action
