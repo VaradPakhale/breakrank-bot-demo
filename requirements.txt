@@ -1,2 +1,2 @@
 redis==7.4.1
-django==4.2
+django==5.0
