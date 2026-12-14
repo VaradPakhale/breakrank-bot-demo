@@ -24,4 +24,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: breakrank-dev/BreakRank/bot@bot/github-action
+      - uses: breakrank-dev/BreakRank/bot@v0.1.0
